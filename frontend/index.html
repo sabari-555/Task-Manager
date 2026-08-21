@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- header section -->
+    <header class="site-header border-bottom">
+        <div class="container header-inner py-2">
+            <div class="brand-info d-flex align-items-center">
+                <div class="brand-logo me-2 rounded-1">
+                    <i class="fa fa-utility fa-semibold fa-check mt-2 ms-2" style="color: rgb(255, 255, 255); font-size: 24px;"></i>
+                </div>
+                <div class="brand-title">
+                    <p class="brand-text">Task Manager</p>
+                    <p class="brand-sub-text">Organize your tasks, stay productive.</p>
+                </div>
+            </div>
+            <!-- <nav class="navbar">
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Calendar</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav> -->
+        </div>
+    </header>
+    
+    <!-- main section -->
+    <main class="container main-container">
+        <!-- Task Creation -->
+        <section class="card create-card">
+            <div><p class="create-heading mb-1">Add a new task</p></div>
+            <form id="task-form" class="d-flex flex-column gap-3">
+                <div>
+                    <input type="text" id="task-title" class="task-input-title" placeholder="Add a title" autocomplete="off"/>
+                </div>
+                <div>
+                    <textarea name="description" rows="4" cols="50" id="task-description" class="task-input-description" placeholder="Add description" autocomplete="off"></textarea>
+                </div>
+                <div class="d-flex gap-2" style="height: 2.5rem;">
+                    <label class="priority-select-wrap">
+                        <select id="task-priority" class="priority-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-plus" style="color: rgb(255, 255, 255); font-weight: 400; padding-right: 5px;"></i>
+                        Add Task
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid gap-3">
+            <div class="card stat-card">
+                <span class="stat-label">Total Task</span>
+                <span id="total-count" class="stat-value">3</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Pending</span>
+                <span id="pending-count" class="stat-value stat-pending">0</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Completed</span>
+                <span id="completed-count" class="stat-value stat-completed">0</span>
+            </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="card task-list-section">
+            <div class="list-card">
+                <p class="list-heading">Your tasks</p>
+                <div class="filters" role="tablist">
+                    <button id="filter-btn-all" class="filter-btn active" role="tab" aria-selected="true">All</button>
+                    <button id="filter-btn-pending" class="filter-btn" role="tab" aria-selected="false">Pending</button>
+                    <button id="filter-btn-completed" class="filter-btn" role="tab" aria-selected="false">Completed</button>
+                </div>
+            </div>
+
+            <div id="task-list" class="task-list"></div>
+
+            <!-- empty task section -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                </div>
+                <h3 id="empty-title" class="empty-title">No tasks yet</h3>
+                <p id="empty-text" class="empty-text">Add your first task to get started.</p>
+            </div>
+
+
+        </section>
+    </main>
+
+    <script src="./script.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
+</body>
+</html>
