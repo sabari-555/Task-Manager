@@ -24,11 +24,11 @@
                     <p class="brand-sub-text">Organize your tasks, stay productive.</p>
                 </div>
             </div>
-            <!-- <nav class="navbar">
-                <a href="#" class="nav-link">Dashboard</a>
-                <a href="#" class="nav-link">Calendar</a>
-                <a href="#" class="nav-link">Settings</a>
-            </nav> -->
+            <nav class="site-nav navbar">
+                <a href="#" class="site-nav-btn active">Dashboard</a>
+                <a href="#" class="site-nav-btn">Calendar</a>
+                <a href="#" class="site-nav-btn">Settings</a>
+            </nav>
         </div>
     </header>
     
@@ -102,6 +102,22 @@
             </div>
 
 
+        </section>
+        <section class="card task-list-section">
+            <div class="update-section p-3">
+                <form class="d-flex flex-column gap-2">
+                    <div>
+                        <input type="text" class="task-input-title" placeholder="Add a title" autocomplete="off">
+                    </div>
+                    <div>
+                        <textarea name="description" rows="4" cols="50" class="task-input-description" placeholder="Add description" autocomplete="off"></textarea>
+                    </div>
+                    <div>
+                        <button class="save-btn">Save</button>
+                        <button class="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
         </section>
     </main>
 

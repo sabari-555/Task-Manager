@@ -12,7 +12,7 @@ let tasks = [
     {
         id: 2,
         title: "Create MySQL Database",
-        description: "create the main dashboard UICreate database and task table",
+        description: "create the main dashboard UI Create database and task table",
         priority: "medium",
         completed: false,
         createdAt: "18 Aug, 8:32 pm"
@@ -27,7 +27,7 @@ let tasks = [
         createdAt: "18 Aug, 9:10 am"
     }
 ]
-console.log("task is: ", tasks.length);
+// console.log("task is: ", tasks.length);
 
 
 
@@ -61,7 +61,7 @@ function renderTask() {
     taskList.innerHTML = '';
 
     let filteredTasks = tasks;
-    console.log("filteredTask: ", filteredTasks);
+    // console.log("filteredTask: ", filteredTasks);
 
     if(currentFilter === "Pending") {
         filteredTasks = tasks.filter(task => !task.completed);
@@ -74,19 +74,19 @@ function renderTask() {
     if(filteredTasks.length === 0) {
         
         if(tasks.length === 0) {
-            emptyTitle.innerHTML = "No tasks yet";
-            emptyText.innerHTML = "Add your first task to get started.";
-            console.log("all")
+            emptyTitle.textContent = "No tasks yet";
+            emptyText.textContent = "Add your first task to get started.";
+            // console.log("all")
         }
         else if(currentFilter === "Pending") {
-            emptyTitle.innerHTML = "No pending tasks";
-            emptyText.innerHTML = "You don't have any pending tasks.";
-            console.log("Pending");
+            emptyTitle.textContent = "No pending tasks";
+            emptyText.textContent = "You don't have any pending tasks.";
+            // console.log("Pending");
         }
         else if (currentFilter === "Completed") {
-            emptyTitle.innerHTML = "No Completed tasks";
-            emptyText.innerHTML = "You haven't completed any tasks yet.";
-            console.log("Completed");
+            emptyTitle.textContent = "No Completed tasks";
+            emptyText.textContent = "You haven't completed any tasks yet.";
+            // console.log("Completed");
         }
         
         emptyState.style.display = "flex";
@@ -98,6 +98,7 @@ function renderTask() {
     filteredTasks.forEach(task => {
         const taskItem = document.createElement("div");
         taskItem.className = "task-item" + (task.completed ? " completed" : "");
+        // taskItem.dataset.id = `${task.id}`;
 
         taskItem.innerHTML = `
             <div class="task-info">
@@ -114,11 +115,11 @@ function renderTask() {
                 </div>
             </div>
             
-            <div class="task-buttons">
+            <div class="task-buttons" style="display: flex;">
                 <div class="task-priority priority-${task.priority}">${task.priority}</div>
                 <div class="icon-btn-div">
-                    <button class="icon-btn complete-btn" data-id="${task.id}"><i class="fa-solid fa-check" style="color: #6b7280; font-size: 0.925rem;"></i></button>
-                    <button class="icon-btn delete-btn" data-id="${task.id}"><i class="fa-solid fa-trash" style="color: #6b7280; font-size: 0.85rem;"></i></button>
+                    <button class="icon-btn update-btn" data-id="${task.id}"><i class="fa-solid fa-pencil" style="font-size: 0.85rem;"></i></button>
+                    <button class="icon-btn delete-btn" data-id="${task.id}"><i class="fa-solid fa-trash" style="font-size: 0.85rem;"></i></button>
                 </div>
             </div>
         `;
@@ -135,6 +136,13 @@ function updateStats() {
     totalCount.textContent = total;
     pendingCount.textContent = pending;
     completedCount.textContent = completed;
+}
+
+// Escape user text so it renders safely as text, not HTML.
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
 }
 
 // Current date and time
@@ -154,10 +162,10 @@ function dateAndTime() {
 
 
 // add new task
-// let nextId = tasks[tasks.length-1].id;
+let nextId = tasks[tasks.length-1].id;
 // console.log(nextId);
 
-console.log(Date.now());
+// console.log(Date.now());
 
 taskForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -175,13 +183,13 @@ taskForm.addEventListener("submit", (event) => {
     nextId++;
     const newTask = {
         id: nextId,
-        title: title,
+        title: escapeHtml(title),
         description: description,
         priority: priority,
         completed: false,
         createdAt: createdAt
     }
-    console.log(newTask);
+    // console.log(newTask);
     tasks.push(newTask);
 
     renderUI();
@@ -191,9 +199,14 @@ taskForm.addEventListener("submit", (event) => {
 
 //complete and delete task
 taskList.addEventListener("click", (event) => {
-    const completeButton = event.target.closest(".complete-btn");
+    event.preventDefault();
+    const updateButton = event.target.closest(".update-btn");
     const deleteButton = event.target.closest(".delete-btn");
+    const taskItems = event.target.closest(".task-item");
+    const taskInfo = taskItems.querySelector(".task-info");
+    const taskBtn = taskItems.querySelector(".task-buttons");
 
+    /*
     //complete
     if(completeButton) {
         // console.log(completeButton);
@@ -212,6 +225,72 @@ taskList.addEventListener("click", (event) => {
         // console.log(task.completed);
         
         renderUI();
+    }
+    */
+
+    //update
+    if(updateButton) {
+        const id = Number(updateButton.dataset.id);
+        console.log("update id: ", id);
+
+        const task = tasks.find(task => task.id == id);
+        // console.log(task.title);
+
+        if(!task) return;
+
+        
+        console.log(taskInfo);
+        console.log(taskBtn);
+        taskInfo.style.display = "none";
+        taskBtn.style.display = "none";
+        
+
+        taskItems.insertAdjacentHTML("beforeend", `<div class="update-section p-3" data-id=${id} style="display: block";>
+                                    <form class="d-flex flex-column gap-2">
+                                        <div>
+                                            <input type="text" class="task-input-title task-input-title-js" placeholder="Update title" value="${task.title}" autocomplete="off">
+                                        </div>
+                                        <div>
+                                            <textarea name="description" rows="4" cols="50" class="task-input-description task-input-description-js" placeholder="Update description" autocomplete="off">${task.description}</textarea>
+                                        </div>
+                                        <div>
+                                            <button class="save-btn">Save</button>
+                                            <button class="cancel-btn">Cancel</button>
+                                        </div>
+                                    </form>
+                                </div>`);
+        
+        return;
+    }
+
+    const cancelBtn = event.target.closest(".cancel-btn");
+    if(cancelBtn) {
+        const updateSection = cancelBtn.closest(".update-section");
+        updateSection.remove();
+        taskInfo.style.display = "";
+        taskBtn.style.display = "";
+        return;
+    }
+
+    const saveBtn = event.target.closest(".save-btn");
+    // console.log("save btn: ", saveBtn);
+    if(saveBtn) {
+        const updateSection = saveBtn.closest(".update-section");
+        const id = Number(updateSection.dataset.id);
+        const titleInput = updateSection.querySelector(".task-input-title-js");
+        const descriptionInput = updateSection.querySelector(".task-input-description-js");
+        const newInput = titleInput.value.trim();
+        const newDescription = descriptionInput.value.trim();
+
+        const task = tasks.find(task => task.id == id);
+
+        if(!task) return;
+
+        task.title = newInput
+        task.description = escapeHtml(newDescription);
+
+        renderUI();
+        return;
     }
 
     //delete
