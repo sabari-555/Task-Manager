@@ -118,8 +118,8 @@ function renderTask() {
             <div class="task-buttons" style="display: flex;">
                 <div class="task-priority priority-${task.priority}">${task.priority}</div>
                 <div class="icon-btn-div">
-                    <button class="icon-btn update-btn" data-id="${task.id}"><i class="fa-solid fa-pencil" style="font-size: 0.85rem;"></i></button>
-                    <button class="icon-btn delete-btn" data-id="${task.id}"><i class="fa-solid fa-trash" style="font-size: 0.85rem;"></i></button>
+                    <button type="button" class="icon-btn update-btn" data-id="${task.id}"><i class="fa-solid fa-pencil" style="font-size: 0.85rem;"></i></button>
+                    <button type="button" class="icon-btn delete-btn" data-id="${task.id}"><i class="fa-solid fa-trash" style="font-size: 0.85rem;"></i></button>
                 </div>
             </div>
         `;
@@ -199,34 +199,10 @@ taskForm.addEventListener("submit", (event) => {
 
 //complete and delete task
 taskList.addEventListener("click", (event) => {
-    event.preventDefault();
+    // event.preventDefault
     const updateButton = event.target.closest(".update-btn");
     const deleteButton = event.target.closest(".delete-btn");
     const taskItems = event.target.closest(".task-item");
-    const taskInfo = taskItems.querySelector(".task-info");
-    const taskBtn = taskItems.querySelector(".task-buttons");
-
-    /*
-    //complete
-    if(completeButton) {
-        // console.log(completeButton);
-        if(!completeButton) {
-            return;
-        }
-
-        const id = Number(completeButton.dataset.id);
-        // console.log("id: ", id)
-
-        const task = tasks.find(task => task.id === id);
-
-        if(task) {
-            task.completed = true;
-        }
-        // console.log(task.completed);
-        
-        renderUI();
-    }
-    */
 
     //update
     if(updateButton) {
@@ -238,6 +214,8 @@ taskList.addEventListener("click", (event) => {
 
         if(!task) return;
 
+        const taskInfo = taskItems.querySelector(".task-info");
+        const taskBtn = taskItems.querySelector(".task-buttons");
         
         console.log(taskInfo);
         console.log(taskBtn);
@@ -254,8 +232,8 @@ taskList.addEventListener("click", (event) => {
                                             <textarea name="description" rows="4" cols="50" class="task-input-description task-input-description-js" placeholder="Update description" autocomplete="off">${task.description}</textarea>
                                         </div>
                                         <div>
-                                            <button class="save-btn">Save</button>
-                                            <button class="cancel-btn">Cancel</button>
+                                            <button type="button" class="save-btn">Save</button>
+                                            <button type="button" class="cancel-btn">Cancel</button>
                                         </div>
                                     </form>
                                 </div>`);
@@ -267,8 +245,8 @@ taskList.addEventListener("click", (event) => {
     if(cancelBtn) {
         const updateSection = cancelBtn.closest(".update-section");
         updateSection.remove();
-        taskInfo.style.display = "";
-        taskBtn.style.display = "";
+        taskItems.querySelector(".task-info").style.display = "";
+        taskItems.querySelector(".task-buttons").style.display = "";
         return;
     }
 
@@ -306,7 +284,34 @@ taskList.addEventListener("click", (event) => {
     
 });
 
+//toggle checkbox completed or not
+taskList.addEventListener("change", (event) => {
+    const checkBox = event.target.closest(".task-checkbox");
+
+    if(!checkBox) return;
+
+    const id = Number(checkBox.dataset.id);
+    // console.log("id: ", id)
+
+    const task = tasks.find(task => task.id === id);
+    if(!task) return;
+
+    // if(task) {
+    //     if(task.completed == false) {
+    //         task.completed = true;
+    //     } else {
+    //         task.completed = false;
+    //     }
+    // }
+
+    //toggle the checkbox
+    task.completed = checkBox.checked; //return ture or false
+    
+    renderUI();
+});
+
 // make the checkout work
+/*
 taskList.addEventListener("change", (event) => {
 
     if(!event.target.classList.contains("task-checkbox")) {
@@ -322,7 +327,7 @@ taskList.addEventListener("change", (event) => {
     }
     // console.log("completed: ", task.completed);
     renderUI();
-})
+})*/
 
 // Add active button styling
 const filterButtons = document.querySelectorAll(".filter-btn");
