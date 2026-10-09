@@ -368,17 +368,17 @@ body {
     letter-spacing: 0.01em;
 }
 
-.priority-high {
+.priority-High {
     color: var(--prio-high);
     background-color: var(--prio-high-soft);
 }
 
-.priority-medium {
+.priority-Medium {
     color: var(--prio-medium);
     background-color: var(--prio-medium-soft);
 }
 
-.priority-low {
+.priority-Low {
     color: var(--prio-low);
     background-color: var(--prio-low-soft);
 }

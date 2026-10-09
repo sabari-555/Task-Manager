@@ -1,36 +1,32 @@
 //demo data
-let tasks = [
-    {
-        id: 1,
-        title: "Design the dashboard layout",
-        description: "create the main dashboard UI",
-        priority: "high",
-        completed: false,
-        createdAt: "18 Aug, 7:11 pm"
-    },
-
-    {
-        id: 2,
-        title: "Create MySQL Database",
-        description: "create the main dashboard UI Create database and task table",
-        priority: "medium",
-        completed: false,
-        createdAt: "18 Aug, 8:32 pm"
-    },
-
-    {
-        id: 3,
-        title: "Create REST API",
-        description: "Build GET and POST APIs",
-        priority: "low",
-        completed: true,
-        createdAt: "18 Aug, 9:10 am"
-    }
-]
+let tasks = []
 // console.log("task is: ", tasks.length);
 
+//GET tasks from database
+async function getTasks() {
+    try {
+        const response = await fetch("http://localhost:5000/api/tasks");
 
-
+        if(!response.ok) {
+            throw new Error(`Failed to fetch tasks: ${response.status}`);
+        }
+        const data = await response.json();
+        tasks = data.map(task => ({
+            id: task.task_id,
+            title: task.title,
+            description: task.description,
+            completed: task.status === "Completed",
+            createdAt: dateAndTime(task.created_at),
+            priority: task.priority
+        }))
+        console.log(tasks);
+        renderUI();
+    } catch(err) {
+        console.error("Error fetching data: ", err);
+    }
+    
+};
+getTasks();
 
 //get reference elements
 const taskForm = document.getElementById("task-form");
@@ -146,23 +142,25 @@ function escapeHtml(str) {
 }
 
 // Current date and time
-function dateAndTime() {
-    const options = {
-        weekDay: 'short',
-        year: '2-digit',
+function dateAndTime(createdAt) {
+    const date = new Date(createdAt);
+    const options = new Intl.DateTimeFormat('en-GB', {
+        day: '2-digit',
         month: 'short',
-        day: 'numeric',
+        year: '2-digit',
         hour: '2-digit',
         minute: '2-digit',
         hour12: 'true'
-    }
+    })
 
-    return new Date().toLocaleDateString(undefined, options)
+    const formattedDate = options.format(date)
+    return formattedDate;
 }
+// console.log(dateAndTime('2026-08-12T03:32:38.000Z'));
 
 
 // add new task
-let nextId = tasks[tasks.length-1].id;
+// let nextId = tasks[tasks.length-1].id;
 // console.log(nextId);
 
 // console.log(Date.now());
@@ -217,8 +215,6 @@ taskList.addEventListener("click", (event) => {
         const taskInfo = taskItems.querySelector(".task-info");
         const taskBtn = taskItems.querySelector(".task-buttons");
         
-        console.log(taskInfo);
-        console.log(taskBtn);
         taskInfo.style.display = "none";
         taskBtn.style.display = "none";
         
@@ -310,25 +306,6 @@ taskList.addEventListener("change", (event) => {
     renderUI();
 });
 
-// make the checkout work
-/*
-taskList.addEventListener("change", (event) => {
-
-    if(!event.target.classList.contains("task-checkbox")) {
-        return;
-    }
-
-    const id = Number(event.target.dataset.id);
-
-    const task = tasks.find(task => task.id === id);
-
-    if(task) {
-        task.completed = event.target.checked;
-    }
-    // console.log("completed: ", task.completed);
-    renderUI();
-})*/
-
 // Add active button styling
 const filterButtons = document.querySelectorAll(".filter-btn");
 
@@ -368,4 +345,5 @@ function renderUI() {
 }
 
 renderUI();
+
 
