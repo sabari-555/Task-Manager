@@ -2,17 +2,19 @@ import db from "../config/db.mjs";
 
 //Create task
 export const createTask = (req, res) => {
-    const { title, description } = req.body;
+    const { title, description, priority } = req.body;
 
-    if(!title & !description) {
-        res.status(400).send({
-            msg: "Title and Description are required"
-        })
+    if(typeof title !== "string" || !title.trim()) {
+        return res.status(400).send({
+            msg: "Title is required"
+        });
     }
 
-    const sql = `INSERT INTO task(title, description, status) 
-                VALUES(?, ?, ?)`
-    db.query(sql, [title, description, 'Pending'], (err, result) => {
+    const taskDescription = description?.trim() || "";
+
+    const sql = `INSERT INTO task(title, description, status, priority) 
+                VALUES(?, ?, ?, ?)`
+    db.query(sql, [title, taskDescription, 'Pending', priority], (err, result) => {
         if(err) {
             console.log(err);
 
@@ -21,7 +23,7 @@ export const createTask = (req, res) => {
             });
         }
 
-        res.status(201).send({
+        return res.status(201).send({
             msg: "Task created successfully",
             task_id: result.insertId
         });

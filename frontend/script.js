@@ -159,40 +159,61 @@ function dateAndTime(createdAt) {
 // console.log(dateAndTime('2026-08-12T03:32:38.000Z'));
 
 
-// add new task
+// add new task using POST method
 // let nextId = tasks[tasks.length-1].id;
-// console.log(nextId);
 
-// console.log(Date.now());
-
-taskForm.addEventListener("submit", (event) => {
+taskForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const title = taskTitle.value.trim();
     const description = taskDescription.value.trim();
     const priority = taskPriority.value;
-    const createdAt = dateAndTime();
+    // const createdAt = dateAndTime();
+    console.log(`title: ${escapeHtml(title)}, description: ${description}`);
 
     if(title === "") {
         alert("Please enter a task title");
         return;
     }
-
-    nextId++;
-    const newTask = {
-        id: nextId,
-        title: escapeHtml(title),
-        description: description,
-        priority: priority,
-        completed: false,
-        createdAt: createdAt
-    }
-    // console.log(newTask);
-    tasks.push(newTask);
-
-    renderUI();
     
-    taskForm.reset();
+    // const newTask = {
+    //     title: escapeHtml(title),
+    //     description: escapeHtml(description),
+    //     priority: priority,
+    // }
+    // console.log(newTask.title);
+    try {
+        const response = await fetch("http://localhost:5000/api/tasks", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                title,
+                description,
+                priority
+            })
+        });
+
+        const result = await response.json();
+
+        if(!response.ok) {
+            throw new Error(result.msg || "Failed to create task");
+        }
+
+        console.log(result);
+
+        await getTasks();
+    
+        taskForm.reset();
+        
+    } catch(err) {
+        console.log("Adding task error: ", err);
+        alert(err.message || "Unable to create task");
+    }
+
+    // console.log(newTask);
+    // tasks.push(newTask);
 })
 
 //complete and delete task
