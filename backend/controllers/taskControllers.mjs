@@ -77,7 +77,7 @@ export const updateTask = (req, res) => {
     const id = Number(req.params.id);
     const { title, description } = req.body;
 
-    if(!Number.isInteger(id)) {
+    if(!Number.isInteger(id) || id <= 0) {
         return res.status(404).send({
             msg: "Invaild task ID"
         });
@@ -121,15 +121,15 @@ export const updateTask = (req, res) => {
 export const deleteTask = (req, res) => {
     const id = Number(req.params.id);
 
-    if(!Number.isInteger(id)) {
-        return res.status(404).send({
+    if(!Number.isInteger(id || id<=0 )) {
+        return res.status(400).send({
             msg: "Invaild task ID"
         });
     }
 
     const sql = `DELETE FROM task
                  WHERE task_id=?`;
-    db.query(sql, id, (err, result) => {
+    db.query(sql, [id], (err, result) => {
         if(err) {
             console.log(err);
 
@@ -144,7 +144,7 @@ export const deleteTask = (req, res) => {
             });
         }
 
-        res.status(200).send({
+        return res.status(200).send({
             msg: "Task deleted successfully"
         })
     })

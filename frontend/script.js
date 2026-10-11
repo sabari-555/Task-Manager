@@ -318,13 +318,28 @@ taskList.addEventListener("click", async (event) => {
 
     //delete
     if(deleteButton) {
-        if(!deleteButton) return;
-
+        event.preventDefault();
         const id = Number(deleteButton.dataset.id);
 
-        tasks = tasks.filter(task => task.id !== id); //store all task expect one id==id
+        /*tasks = tasks.filter(task => task.id !== id); //store all task expect one id==id
+        renderUI();*/
 
-        renderUI();
+        try {
+            const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+                method: 'DELETE'
+            })
+
+            const result = await response.json();
+            if(!response.ok) {
+                throw new Error(result.msg || "Failed to delete task");
+            }
+            console.log(result.msg);
+            await getTasks();
+
+        } catch(err) {
+            console.log("Deleting task error ", err);
+            alert(err.msg || "Unable to delete task");
+        }
     }
     
 });
