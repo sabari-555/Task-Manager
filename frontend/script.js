@@ -216,8 +216,8 @@ taskForm.addEventListener("submit", async (event) => {
     // tasks.push(newTask);
 })
 
-//complete and delete task
-taskList.addEventListener("click", (event) => {
+//Update and delete task
+taskList.addEventListener("click", async (event) => {
     // event.preventDefault
     const updateButton = event.target.closest(".update-btn");
     const deleteButton = event.target.closest(".delete-btn");
@@ -270,6 +270,7 @@ taskList.addEventListener("click", (event) => {
     const saveBtn = event.target.closest(".save-btn");
     // console.log("save btn: ", saveBtn);
     if(saveBtn) {
+        event.preventDefault();
         const updateSection = saveBtn.closest(".update-section");
         const id = Number(updateSection.dataset.id);
         const titleInput = updateSection.querySelector(".task-input-title-js");
@@ -277,15 +278,42 @@ taskList.addEventListener("click", (event) => {
         const newInput = titleInput.value.trim();
         const newDescription = descriptionInput.value.trim();
 
-        const task = tasks.find(task => task.id == id);
+        /*const task = tasks.find(task => task.id == id);
 
         if(!task) return;
 
         task.title = newInput
-        task.description = escapeHtml(newDescription);
+        task.description = escapeHtml(newDescription);*/
 
-        renderUI();
-        return;
+        //code for PATCH method
+        let title = newInput;
+        let description = newDescription;
+        
+        try {
+            const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+                method: 'PATCH',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ title, description })
+            })
+
+            const result = await response.json();
+            if(!response.ok) {
+                throw new Error(result.msg || "Failed to update task");
+            }
+
+            console.log(result);
+
+            await getTasks();
+
+        } catch(err) {
+            console.log("Updating task error ", err);
+            alert(err.msg || "Unable to update task");
+        }
+
+        // renderUI();
+        // return;
     }
 
     //delete

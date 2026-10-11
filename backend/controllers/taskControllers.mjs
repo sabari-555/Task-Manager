@@ -75,7 +75,7 @@ export const getTaskById = (req, res) => {
 // Update task
 export const updateTask = (req, res) => {
     const id = Number(req.params.id);
-    const { status } = req.body;
+    const { title, description } = req.body;
 
     if(!Number.isInteger(id)) {
         return res.status(404).send({
@@ -83,17 +83,19 @@ export const updateTask = (req, res) => {
         });
     }
 
-    if(!status) {
+    if(!title) {
         return res.status(400).json({
-            msg: "Status is required"
+            msg: "Title is required"
         });
     }
     
+    const taskDescription = typeof description === "string"? description.trim() : "";
+
     const sql = `UPDATE task
-                 SET status=? 
+                 SET title=?, description=? 
                  WHERE task_id=?`;
 
-    db.query(sql, [status, id], (err, result) => {
+    db.query(sql, [title, taskDescription, id], (err, result) => {
         if(err) {
             console.log(err);
 
@@ -108,8 +110,8 @@ export const updateTask = (req, res) => {
             })
         }
 
-        res.status(201).json({
-            msg: "Status has updated sucessfully"
+        return res.status(200).json({
+            msg: "task has updated sucessfully"
         });
     })
     
