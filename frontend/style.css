@@ -401,7 +401,7 @@ body {
     color: #6b7280;
 }
 
-.icon-btn.complete-btn:hover {
+.icon-btn.update-btn:hover {
   color: black;
   border-color: black;
 }

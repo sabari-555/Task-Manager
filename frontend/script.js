@@ -345,7 +345,7 @@ taskList.addEventListener("click", async (event) => {
 });
 
 //toggle checkbox completed or not
-taskList.addEventListener("change", (event) => {
+taskList.addEventListener("change", async (event) => {
     const checkBox = event.target.closest(".task-checkbox");
 
     if(!checkBox) return;
@@ -353,21 +353,35 @@ taskList.addEventListener("change", (event) => {
     const id = Number(checkBox.dataset.id);
     // console.log("id: ", id)
 
-    const task = tasks.find(task => task.id === id);
-    if(!task) return;
-
-    // if(task) {
-    //     if(task.completed == false) {
-    //         task.completed = true;
-    //     } else {
-    //         task.completed = false;
-    //     }
-    // }
-
     //toggle the checkbox
-    task.completed = checkBox.checked; //return ture or false
+    // task.completed = checkBox.checked; //return ture or false
+
+    const status = checkBox.checked? "Completed" : "Pending";
+
+    try {
+        const response = await fetch(`http://localhost:5000/api/tasks/${id}`, 
+        {
+            method: 'PATCH',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({status})
+        });
+
+        const result = await response.json();
+        if(!response.ok) {
+            throw new Error(result.msg || "Failed to update status");
+        }
+
+        await getTasks();
+    } catch(err) {
+        console.log("Updating status error: ", err);
+        alert(err.msg || "Unable to update status");
+
+        checkBox.checkBox = !checkBox.checked;
+    }
     
-    renderUI();
+    
 });
 
 // Add active button styling

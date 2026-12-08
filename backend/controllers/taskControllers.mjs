@@ -75,7 +75,7 @@ export const getTaskById = (req, res) => {
 // Update task
 export const updateTask = (req, res) => {
     const id = Number(req.params.id);
-    const { title, description } = req.body;
+    const { title, description, status } = req.body;
 
     if(!Number.isInteger(id) || id <= 0) {
         return res.status(404).send({
@@ -83,7 +83,42 @@ export const updateTask = (req, res) => {
         });
     }
 
-    if(!title) {
+    //update task status
+    if(status !== undefined) {
+        if(!["Pending", "Completed"].includes(status)) {
+            return res.status(400).json({
+                msg: "Invalid task status"
+            })
+        }
+
+        const sql = `UPDATE task
+                     SET status=?
+                     WHERE task_id=?`;
+
+        db.query(sql, [status, id], (err, result) => {
+            if(err) {
+                console.log(err);
+                return res.status(500).json({
+                    msg: "Failed to update status"
+                });
+            }
+
+            if(result.affectedRows === 0) {
+                return res.status(404).json({
+                    msg: "Task not found"
+                });
+            }
+
+            return res.status(200).json({
+                msg: "Task status updated successfully"
+            });
+        });
+
+        return;
+    }
+
+    // update title and description
+    if(!title.trim || typeof title !== "string") {
         return res.status(400).json({
             msg: "Title is required"
         });
@@ -100,7 +135,7 @@ export const updateTask = (req, res) => {
             console.log(err);
 
             return res.status(500).json({
-                msg: "Failed to update"
+                msg: "Failed to update task"
             });
         }
 
@@ -111,9 +146,10 @@ export const updateTask = (req, res) => {
         }
 
         return res.status(200).json({
-            msg: "task has updated sucessfully"
+            msg: "Task has updated sucessfully"
         });
-    })
+    });
+
     
 };
 
