@@ -16,6 +16,13 @@ const PORT = Number(process.env.PORT) || 5000;
 
 app.use("/api/tasks", taskRoutes);
 
+//checking render is working
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Task Manager API is running"
+    });
+});
+
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server is running on ${PORT}`);
 });
