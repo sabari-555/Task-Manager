@@ -1,5 +1,10 @@
 import mysql from "mysql2";
-import fs from "fs";
+
+const sslCa = process.env.DB_SSL_CA;
+
+if (!sslCa) {
+    throw new Error("DB_SSL_CA environment variable is missing");
+}
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
@@ -9,7 +14,7 @@ const db = mysql.createConnection({
     database: process.env.DB_NAME,
 
     ssl: {
-        ca: fs.readFileSync(process.env.DB_SSL_CA)
+        ca: sslCa
     }
 });
 
