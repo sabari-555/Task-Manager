@@ -7,7 +7,7 @@ import taskRoutes from "./routes/taskRoute.mjs";
 const app = express();
 
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "https://task-manager-frontend-lovat-psi.vercel.app/"
+    origin: process.env.FRONTEND_URL || "https://task-manager-frontend-lovat-psi.vercel.app"
 }));
 
 app.use(express.json());
