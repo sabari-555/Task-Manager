@@ -1,11 +1,12 @@
 //demo data
 let tasks = []
 // console.log("task is: ", tasks.length);
+const API_URL = "https://task-manager-backend-4e61.onrender.com/api/tasks/";
 
 //GET tasks from database
 async function getTasks() {
     try {
-        const response = await fetch("http://localhost:5000/api/tasks");
+        const response = await fetch(API_URL);
 
         if(!response.ok) {
             throw new Error(`Failed to fetch tasks: ${response.status}`);
@@ -183,7 +184,7 @@ taskForm.addEventListener("submit", async (event) => {
     // }
     // console.log(newTask.title);
     try {
-        const response = await fetch("http://localhost:5000/api/tasks", {
+        const response = await fetch(API_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -290,7 +291,7 @@ taskList.addEventListener("click", async (event) => {
         let description = newDescription;
         
         try {
-            const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+            const response = await fetch(`${API_URL}${id}`, {
                 method: 'PATCH',
                 headers: {
                     "Content-Type": "application/json"
@@ -325,7 +326,7 @@ taskList.addEventListener("click", async (event) => {
         renderUI();*/
 
         try {
-            const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+            const response = await fetch(`${API_URL}${id}`, {
                 method: 'DELETE'
             })
 
@@ -359,7 +360,7 @@ taskList.addEventListener("change", async (event) => {
     const status = checkBox.checked? "Completed" : "Pending";
 
     try {
-        const response = await fetch(`http://localhost:5000/api/tasks/${id}`, 
+        const response = await fetch(`${API_URL}${id}`, 
         {
             method: 'PATCH',
             headers: {
